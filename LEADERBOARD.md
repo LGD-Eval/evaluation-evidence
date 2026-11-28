@@ -1,7 +1,12 @@
-# LGD 认证榜（LGD Certified）
+# LGD 评测榜（LGD Evaluated）
 
 > 一个技能值不值得装，不该看下载量，该看它有没有过门禁。
-> 本榜只收**经 LGD 评测引擎实跑、分数 ≥ 90（A+）**的技能，每条都附可复现命令与证据。
+> 本榜只收**经 LGD 评测引擎实跑、分数 ≥ 90**的技能，每条都附可复现命令与证据。
+>
+> **本榜是评测结果，不是认证。** 徽章与标签体系见
+> [`BADGES.md`](https://github.com/LGD-Eval/evaluation-protocol/blob/main/BADGES.md)：
+> 其结果标签不构成认证、资质或任何官方认可。本页原先使用的 `A+` 等级已弃用
+> （该体系只定义结果标签，不定义等级分），详见 [`deprecated/README.md`](deprecated/README.md)。
 
 ## 为什么会有这个榜
 
@@ -11,11 +16,11 @@ LGD 三律给了三条硬判据：有籍（有档案）、有证（有证据）�
 
 ## 榜单（按分数排序）
 
-| 排名 | 技能 | 分数 | 等级 | 三律 | 认证日期 | 证据 |
-|---|---|---|---|---|---|---|
-| 1 | lgd-gate-methodology | 100/100 | A+ | L1✅ L2✅ L3✅ | 2026-11-06 | `python evaluate.py 01-skill-methodology` |
-| 2 | lgd-eval-engine | 100/100 | A+ | L1✅ L2✅ L3✅ | 2026-11-06 | `python evaluate.py 02-skill-eval-engine` |
-| 3 | skill-scout | 100/100 | A+ | L1✅ L2✅ L3✅ | 2026-11-06 | `python evaluate.py 12-skill-scout` |
+| 排名 | 技能 | 分数 | 三律 | 评测日期 | 证据 |
+|---|---|---|---|---|---|
+| 1 | lgd-gate-methodology | 100/100 | L1✅ L2✅ L3✅ | 2026-11-06 | `python evaluate.py 01-skill-methodology` |
+| 2 | lgd-eval-engine | 100/100 | L1✅ L2✅ L3✅ | 2026-11-06 | `python evaluate.py 02-skill-eval-engine` |
+| 3 | skill-scout | 100/100 | L1✅ L2✅ L3✅ | 2026-11-06 | `python evaluate.py 12-skill-scout` |
 
 ## 怎么上榜
 
@@ -35,13 +40,16 @@ python certify.py <你的技能目录> --name <技能名> --repo <仓库地址>
 2. **三律不缺项**：有籍（LICENSE + CHANGELOG）、有证（examples + 可复现命令）、有门禁（SECURITY + 评测记录）
 3. **可复现**：任何人 clone 下来跑同一条命令，能得到同一个分数
 
-## 挂徽章
+## 怎么引用（不挂徽章）
 
-达标后把徽章贴进 README，别人点进来就能看到榜单：
+`BADGES.md` 要求免责声明必须在徽章出现的每一处可见。图片做不到这件事——截图会把它裁掉、转发会把它丢掉——所以本榜不再分发票章，改为要求**文字引用**：
 
 ```markdown
-[![LGD Certified A+](https://raw.githubusercontent.com/LGD-Eval/evaluation-evidence/main/badge-a-plus.svg)](https://github.com/LGD-Eval/evaluation-evidence)
+LGD 评测：<技能名> — 分数 <n>/100，复跑命令 `<command>`
+（评测结果，非认证；标签定义见 BADGES.md）
 ```
+
+三条硬要求：报告链接必须公开可达；上面那行括号里的免责声明必须与结论同处出现；只能写实际拿到的分数，不得写成"通过认证"。
 
 ## 反刷分声明
 
