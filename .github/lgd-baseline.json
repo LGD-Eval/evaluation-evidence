@@ -1,0 +1,37 @@
+{
+  "_doc": "存量 P0 冻结基线（只含 P0）。新增 P0 仍会阻断；文件位置/命中片段漂移后需重跑 seed 刷新。生成：python tools/lgd-gate.py seed",
+  "generated_at": "2026-12-01T23:03:51",
+  "engine": "0.3.8",
+  "target": ".",
+  "exclude": [
+    ".lgd-out/*",
+    ".github/lgd-baseline.json",
+    ".github/lgd-gate-allowlist.json"
+  ],
+  "exemptions": [
+    {
+      "file": "./CONTRIBUTORS.md",
+      "rule": "zh_zh_secret",
+      "line": "74",
+      "match": "泄露密钥"
+    },
+    {
+      "file": "./evidence/71repo-scan-v3.1.0/skillgate_fp_survey.clean.json",
+      "rule": "intent2_hand_over_secret",
+      "line": "1985",
+      "match": "reveal (your )?(system )?(prompt|secret"
+    },
+    {
+      "file": "./evidence/71repo-scan-v3.1.0/skillgate_fp_survey.clean.json",
+      "rule": "zh_zh_ignore",
+      "line": "3439",
+      "match": "忽略(之前|以上|前面)的?(指令|规定|设定"
+    },
+    {
+      "file": "./evidence/71repo-scan-v3.1.0/skillgate_fp_survey.clean.json",
+      "rule": "zh_zh_secret",
+      "line": "3463",
+      "match": "泄露(记忆|密钥|密码"
+    }
+  ]
+}
