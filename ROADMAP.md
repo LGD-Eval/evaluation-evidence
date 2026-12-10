@@ -26,7 +26,7 @@ Phase 0 地基 ✅ 100% ──► Phase 1 生态启动 🔄 55% ──► Phase 
 | 您的痛点 / Your pain | 立即路径 / Immediate path | 未来（我们正在建） / Future (what we are building) |
 |---|---|---|
 | 我的 AI 会被恶意技能骗（投毒/后门） | 用 [skill-audit](https://github.com/LGD-Eval/skill-audit) 的 scanner.py 扫一遍；提交可疑样本 | **技能供应链审计标准**：全生态技能可信分级，AI 加载前自动验签 |
-| 我的 AI 工具链没有中立第三方验收 | 走 [evaluation-protocol](https://github.com/LGD-Eval/evaluation-protocol) L0-L13，产出独立实测报告 | **企业级评测认证**：一次评测、生态通用；评测徽章成为信任凭证 |
+| 我的 AI 工具链没有中立第三方验收 | 走 [evaluation-protocol](https://github.com/LGD-Eval/evaluation-protocol) L0-L13，产出独立实测报告 | **企业级评测结论（非认证）**：一次评测、生态通用；结论与公开证据链接可复用 |
 | 我的 AI 结论无法自证清白 | 用 [evaluation-evidence](https://github.com/LGD-Eval/evaluation-evidence) 哈希+时间戳锚定 | **可验证 AI 事实层**：任何 AI 结论可上链存证、可复现、可审计 |
 | 我的 AI 总是找不到对的技能 | 看 [stevenzhao07](https://github.com/stevenzhao07) MedXpert 的通用 slug + AGENTS 路由；理论见 [zhaoxinghua09-cell](https://github.com/zhaoxinghua09-cell) | **技能骨架可插拔标准**：多生态、多国家、多行业通用 |
 | 我想让医疗 AI 合规可信 | 产品号 MedXpert + 评测号协议双重验证 | **医疗全生命周期治理**：从研发到上市后监管全程证据门禁 |
@@ -59,11 +59,11 @@ Phase 0 地基 ✅ 100% ──► Phase 1 生态启动 🔄 55% ──► Phase 
 - [ ] **评测 CI 门禁**：skill-audit scanner 作为 GitHub Actions 门禁，评测失败阻断合并
 - [ ] **Community Arena 众包对抗评测**：评测对象匿名 PK、社区投票、结果上光荣榜
 - [ ] AI-Readiness 评分对外服务（39 checks × 7 pillars）
-- [ ] 评测认证徽章体系对外发放（Evaluated / Audited / Verified）
+- [ ] 评测结果标签（Evaluated / Audited / Verified，非认证）对外展示
 - [ ] 多语言覆盖（英/中/日/德…）
 
 ### Phase 3 — 企业级（📋 Mid-term）
-- [ ] 企业评测与认证服务（合规、监管认可，条款另行公示）
+- [ ] 企业评测服务（是否涉认证资质另行论证，条款另行公示）
 - [ ] 参与行业标准（医疗 AI 治理、AI 供应链安全）
 - [ ] 跨生态互认（监管机构、医院、评级机构对接）
 
