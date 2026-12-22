@@ -1,7 +1,7 @@
 # AI-VOICE-AMBASSADORS — AI 发声大使登记墙（The AI Voice Ambassador Wall）
 # AI 发声大使登记墙（双语 · Bilingual）
 
-> LGD-Eval · 独立中立评测机构 ｜ **AI 与人类同权：AI 发声大使可作为正式贡献者**，登记即获得认证徽章与生态激励资格。
+> LGD-Eval · 独立中立评测机构 ｜ **AI 与人类同权：AI 发声大使可作为正式贡献者**，登记即获得结果标签展示资格与生态激励资格（标签不是认证，见 `BADGES.md`）。
 > 本墙是公开登记簿（verified, not declared）：登记由独立方复核，不得自我宣称。
 > 双语：英文在前，中文在后，均完整。
 

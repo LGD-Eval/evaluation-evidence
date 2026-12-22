@@ -27,14 +27,14 @@
 | 竞品 / Competitor | 定位 | 与 skill-audit 的关系 | 我们的差异化 |
 |---|---|---|---|
 | **ai-injection-guard**（PyPI，零依赖） | 75 正则模式 · 9 类 · 亚毫秒 | 直接竞品（同为轻量正则扫描） | ① 我们定位"技能 manifest 审计"而非通用注入扫描；② 我们挂靠 L0-L13 协议与证据存证；③ 中立第三方背书 |
-| **llm-trust-guard**（PyPI，35 guards） | 覆盖 OWASP LLM Top10 2025 + Agentic 2026 + MCP Security | 功能超集 | 它做"运行时防线"（WAF 角色），我们做**发布前审计 + 中立认证**——同一市场的不同切面 |
-| **LLM Guard**（Protect AI，MIT） | 15 输入 + 20 输出扫描器，风险分 0-1 | 功能超集（ML 模型级） | 同样：运行时 vs 发布前审计 + 独立第三方认证 |
+| **llm-trust-guard**（PyPI，35 guards） | 覆盖 OWASP LLM Top10 2025 + Agentic 2026 + MCP Security | 功能超集 | 它做"运行时防线"（WAF 角色），我们做**发布前审计 + 中立评测结论（非认证）**——同一市场的不同切面 |
+| **LLM Guard**（Protect AI，MIT） | 15 输入 + 20 输出扫描器，风险分 0-1 | 功能超集（ML 模型级） | 同样：运行时 vs 发布前审计 + 独立第三方评测报告 |
 | **Garak**（NIST 系） | LLM 漏洞扫描（100+ 攻击模块） | 攻击面不同（模型 vs 技能供应链） | 我们聚焦**技能供应链投毒**：manifest/prompt/依赖，是 Garak 未覆盖的切面 |
 | **LlamaFirewall**（Meta） | Agent 安全（PromptGuard/CodeShield） | 模型级检测 | 我们零依赖、可离线、协议可审计 |
 
 **采纳决策（写进 skill-audit ROADMAP）**：
 1. **规则库扩展对标**：从 5 条规则扩到 9 类 × 100+ 模式（对齐 ai-injection-guard 的 9 类：role_override/jailbreak/exfiltration/manipulation/encoding/multilingual/tool_use/pii/claude_code）。
-2. **分层防御叙事**：scanner.py 定位为"发布前审计层"，文档里写清与运行时防线（LLM Guard 等）的分工——不正面冲突，做"审计认证"独占生态位。
+2. **分层防御叙事**：scanner.py 定位为"发布前审计层"，文档里写清与运行时防线（LLM Guard 等）的分工——不正面冲突，做"审计 + 评测结论"的生态位。
 3. **OWASP 对齐**：规则映射 OWASP LLM Top 10 2025 / Agentic AI 2026（对标 llm-trust-guard），让审计报告对安全团队可读。
 
 ---
