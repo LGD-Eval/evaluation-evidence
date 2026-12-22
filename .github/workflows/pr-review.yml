@@ -46,6 +46,10 @@ jobs:
 
       - name: Post structured review comment
         if: always()
+        # Fork PRs get a read-only GITHUB_TOKEN even when the workflow requests
+        # pull-requests: write. The audit result is already uploaded by the
+        # previous step; a refused comment must not fail the required check.
+        continue-on-error: true
         env:
           AUDIT_JSON: ${{ steps.audit.outputs.result }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9

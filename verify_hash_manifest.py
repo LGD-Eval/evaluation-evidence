@@ -27,7 +27,6 @@ import sys
 
 TABLE_ROW = re.compile(r"^(?:-\s*)?(?:\|\s*)?`([^`]+)`\s*\|\s*`([0-9a-fA-F]{64})`\s*\|\s*([0-9]+)\s*B?\s*\|")
 
-
 EXT_HEADING = re.compile(
     r"^(?:##|###)\s*(?:.*(?:lgd-gate|外部|external|另一仓|别的仓).*)", re.I)
 
@@ -62,6 +61,32 @@ def parse_manifest(manifest_path):
     return entries
 
 
+def _manifest_warnings(manifest_path):
+    """Flag non-empty, non-header lines that fail to parse (tamper-by-deletion guard, P1-8)."""
+    warnings = []
+    sep = re.compile(r"^\|[\s\-:|]+\|?$")
+    with open(manifest_path, "r", encoding="utf-8") as fh:
+        for ln in fh:
+            s = ln.strip()
+            if not s:
+                continue
+            if s.startswith(">") or s.startswith("#"):
+                continue
+            if s.startswith("|"):
+                if sep.match(s) or TABLE_ROW.match(s):
+                    continue
+                warnings.append("unparseable_table_row: %s" % s[:120])
+                continue
+            if s.startswith("- "):
+                if TABLE_ROW.match(s):
+                    continue
+                warnings.append("unparseable_row: %s" % s[:120])
+                continue
+            if re.search(r"\S", s):
+                warnings.append("unparseable_row: %s" % s[:120])
+    return warnings
+
+
 def sha256_of(path, chunk=1 << 16):
     """Compute SHA-256 of a file. / 计算文件 SHA-256。"""
     h = hashlib.sha256()
@@ -75,11 +100,15 @@ def sha256_of(path, chunk=1 << 16):
 
 
 def verify(manifest_path):
-    """Verify every entry; return (results, ok). / 逐项核验，返回结果与是否全部通过。"""
+    """Verify every entry; return (results, ok, warnings). / 逐项核验。"""
     base = os.path.dirname(os.path.abspath(manifest_path))
+    base_n = os.path.normpath(base)
+    warnings = _manifest_warnings(manifest_path)
     entries = parse_manifest(manifest_path)
     results = []
     ok = True
+    if warnings:
+        ok = False  # 不可解析行 = 清单完整性失败（P1-8）
     for ent in entries:
         rel, expected_sha, expected_size = ent["path"], ent["sha256"], ent["size"]
         if ent["kind"] == "external":
@@ -88,7 +117,6 @@ def verify(manifest_path):
                             "expected_sha256": expected_sha,
                             "expected_size": expected_size})
             continue
-        full = os.path.join(base, rel)
         item = {
             "path": rel,
             "expected_sha256": expected_sha,
@@ -97,6 +125,20 @@ def verify(manifest_path):
             "actual_sha256": None,
             "actual_size": None,
         }
+        # P1-9: 拒绝绝对路径与越出清单目录的 '..' 穿越
+        if os.path.isabs(rel) or ".." in rel.replace("\\", "/").split("/"):
+            item["status"] = "FAIL"
+            item["reason"] = "path_traversal"
+            ok = False
+            results.append(item)
+            continue
+        full = os.path.normpath(os.path.join(base, rel))
+        if full != base_n and not full.startswith(base_n + os.sep):
+            item["status"] = "FAIL"
+            item["reason"] = "path_outside_base"
+            ok = False
+            results.append(item)
+            continue
         if not os.path.isfile(full):
             item["status"] = "FAIL"
             item["reason"] = "missing_file"
@@ -117,7 +159,7 @@ def verify(manifest_path):
             else:
                 item["status"] = "PASS"
         results.append(item)
-    return results, ok
+    return results, ok, warnings
 
 
 def _selftest():
@@ -134,9 +176,9 @@ def _selftest():
         shown = ("0" * 64) if tamper else real
         mf = os.path.join(d, "hash-manifest.txt")
         with open(mf, "w", encoding="utf-8") as fh:
-            fh.write("| 文件路径 | SHA-256 | 大小 | 说明 |\n|---|---|---|---|\n")
+            fh.write("# | 文件路径 | SHA-256 | 大小 | 说明 |\n# |---|---|---|---|\n")
             fh.write("- `sample.bin` | `%s` | %d B | selftest |\n" % (shown, size))
-        results, ok = verify(mf)
+        results, ok, _warnings = verify(mf)
         cases.append(("tampered" if tamper else "honest", ok, not tamper))
     good = sum(1 for _, got, want in cases if got == want)
     for name, got, want in cases:
@@ -162,7 +204,7 @@ def main(argv=None):
         print("ERROR: manifest not found: %s" % args.manifest, file=sys.stderr)
         return 2
 
-    results, ok = verify(args.manifest)
+    results, ok, warnings = verify(args.manifest)
     if args.json:
         payload = {
             "manifest": os.path.basename(args.manifest),
@@ -171,18 +213,21 @@ def main(argv=None):
             "passed": sum(1 for r in results if r["status"] == "PASS"),
             "failed": sum(1 for r in results if r["status"] == "FAIL"),
             "external": sum(1 for r in results if r["status"] == "EXTERNAL"),
+            "warnings": warnings,
             "entries": results,
         }
         print(json.dumps(payload, ensure_ascii=False, indent=2))
     else:
         for r in results:
             print("%s  %s" % (r["status"].ljust(8), r["path"]))
-        print("total=%d passed=%d failed=%d external=%d (external=%d 行在别的仓，未本地校验；不算通过)" % (
+        for w in warnings:
+            print("WARN  %s" % w)
+        print("total=%d passed=%d failed=%d external=%d warnings=%d" % (
             len(results),
             sum(1 for x in results if x["status"] == "PASS"),
             sum(1 for x in results if x["status"] == "FAIL"),
             sum(1 for x in results if x["status"] == "EXTERNAL"),
-            sum(1 for x in results if x["status"] == "EXTERNAL"),
+            len(warnings),
         ))
     return 0 if ok else 1
 
